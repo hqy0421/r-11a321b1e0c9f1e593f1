@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from hashlib import sha256
 import json
 
+from .creep import CreepSettings
 from .imposition import Signature, Stock, impose_signature, validate_capacity
 from .manuscript import identifier, read_pages
 
@@ -37,7 +38,10 @@ class Approval:
             raise ValueError("Invalid approved signature position")
         if len(pages) > capacity:
             raise ValueError("Approved signature exceeds capacity")
-        signature = impose_signature(number, first, pages, stock, capacity)
+        # The snapshot carries the exact device/paper creep parameters used for
+        # the signed coordinates; absent in V1 proofs -> zero compensation.
+        creep = CreepSettings.read(snapshot.get("creep"))
+        signature = impose_signature(number, first, pages, stock, capacity, creep)
         approval = cls.sign(signature, record["signer"])
         if canonical(signature.snapshot()) != canonical(snapshot) or approval.digest != record["digest"]:
             raise ValueError("Invalid approved layout or fingerprint")

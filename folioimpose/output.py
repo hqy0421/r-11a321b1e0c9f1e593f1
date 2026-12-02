@@ -6,7 +6,11 @@ import json
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
-from .imposition import placement_record, trim_fits
+from .imposition import (
+    placement_record,
+    placement_violation_message,
+    trim_violations,
+)
 from .job import atomic_write
 from .proofs import fingerprint
 
@@ -15,6 +19,10 @@ from .proofs import fingerprint
 class Finding:
     signature: int
     message: str
+    sheet: int | None = None
+    side: str | None = None
+    panel: str | None = None
+    boundary: str | None = None
 
 
 def preflight(job):
@@ -25,9 +33,17 @@ def preflight(job):
         for sheet in signature.sheets:
             for side in ("front", "back"):
                 for placement in getattr(sheet, side):
-                    if not trim_fits(placement, signature.stock):
-                        page = placement.slot.number
-                        issues.append(Finding(signature.number, f"Sheet {sheet.number} {side} {placement.panel}: page {page} trim exceeds the printable panel"))
+                    violations = trim_violations(placement, signature.stock)
+                    if not violations:
+                        continue
+                    message = placement_violation_message(
+                        placement, sheet.number, side, signature.stock
+                    )
+                    boundary = "fold" if any(item.boundary == "fold" for item in violations) else "printable"
+                    issues.append(Finding(
+                        signature.number, message, sheet.number, side,
+                        placement.panel, boundary,
+                    ))
     return tuple(issues)
 
 
@@ -89,6 +105,7 @@ def manifest(job):
         signatures.append({
             "number": signature.number, "first_logical_page": signature.first,
             "stock": asdict(signature.stock),
+            "creep": signature.creep.record(),
             "layout_sha256": fingerprint(signature), "signed_by": approval.signer,
             "sheets": [
                 {
@@ -98,7 +115,10 @@ def manifest(job):
                 for sheet in signature.sheets
             ],
         })
-    return {"format": 1, "job": job.name, "coordinates": "top-left millimetres", "signatures": signatures}
+    return {
+        "format": 1, "job": job.name, "coordinates": "top-left millimetres",
+        "creep": job.creep.record(), "signatures": signatures,
+    }
 
 
 def export_job(job, target):

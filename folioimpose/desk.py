@@ -6,6 +6,7 @@ from pathlib import Path
 import tkinter as tk
 from tkinter import filedialog, messagebox, simpledialog, ttk
 
+from .creep import CreepSettings
 from .imposition import Stock, trim_fits
 from .job import Job
 from .manuscript import Page
@@ -29,8 +30,8 @@ class Workbench:
         self.status = tk.StringVar()
         self.caption = tk.StringVar()
 
-        root.geometry("1110x720")
-        root.minsize(870, 500)
+        root.geometry("1200x720")
+        root.minsize(980, 500)
         root.protocol("WM_DELETE_WINDOW", self.close)
         style = ttk.Style(root)
         style.configure("Title.TLabel", font=("TkDefaultFont", 17, "bold"))
@@ -39,7 +40,8 @@ class Workbench:
         commands.pack(fill="x")
         for title, command in (
             ("Open project", self.open_project), ("Save as", self.save),
-            ("Paper & fold", self.configure), ("Sign signature", self.sign),
+            ("Paper & fold", self.configure), ("Creep compensation", self.configure_creep),
+            ("Sign signature", self.sign),
             ("Proof history", self.show_history), ("Preflight", self.inspect),
             ("Export press package", self.export),
         ):
@@ -184,6 +186,87 @@ class Workbench:
         ttk.Button(dialog, text="Reimpose", command=apply).grid(row=len(values), column=1, padx=12, pady=12, sticky="e")
         dialog.bind("<Escape>", lambda _: dialog.destroy())
 
+    def configure_creep(self):
+        self.require_current()
+        dialog = tk.Toplevel(self.root)
+        dialog.title("Creep compensation")
+        dialog.transient(self.root)
+        dialog.grab_set()
+        settings = self.job.creep
+        values = {}
+        rows = (
+            ("paper_thickness", "Paper thickness (mm)", settings.paper_thickness),
+            ("factor", "Device creep factor (x)", settings.factor),
+        )
+        for i, (field, label, value) in enumerate(rows):
+            ttk.Label(dialog, text=label, padding=(12, 6)).grid(row=i, column=0, sticky="w")
+            values[field] = tk.StringVar(value=value)
+            ttk.Entry(dialog, textvariable=values[field], width=12).grid(
+                row=i, column=1, padx=(0, 12), sticky="w")
+        ttk.Label(
+            dialog,
+            text="Delta(layer) = layer x paper thickness x device factor; layer 0 is the outer sheet and stays at its original coordinates. The same shift is applied to both sides of each sheet.",
+            padding=(12, 4), wraplength=420, justify="left",
+        ).grid(row=2, column=0, columnspan=2, sticky="w")
+        preview = tk.StringVar()
+        ttk.Label(dialog, textvariable=preview, padding=(12, 6), justify="left",
+                  font=("TkDefaultFont", 9)).grid(row=3, column=0, columnspan=2, sticky="w")
+
+        def update_preview(*_):
+            try:
+                candidate = CreepSettings(
+                    float(values["paper_thickness"].get()), float(values["factor"].get()))
+            except ValueError:
+                preview.set("Enter a finite non-negative thickness and factor.")
+                return
+            signature = self.job.layout[self.signature.get() - 1]
+            lines = [
+                f"Signature {signature.number}: " + "   ".join(
+                    f"Sheet {sheet.number} layer {sheet.number - 1}: "
+                    f"{candidate.offset(sheet.number - 1):g} mm toward spine"
+                    for sheet in signature.sheets
+                )
+            ]
+            moved = []
+            for sheet in signature.sheets:
+                delta = candidate.offset(sheet.number - 1)
+                has_page = any(
+                    placement.trim is not None
+                    for side in ("front", "back")
+                    for placement in getattr(sheet, side)
+                )
+                if delta != 0 and has_page:
+                    moved.append(sheet.number)
+            if moved:
+                lines.append("Sheets with displaced 版心: " + ", ".join(map(str, moved))
+                             + " — those signatures need a new proof.")
+            else:
+                lines.append("No page content moves on this signature; its approval stays valid.")
+            preview.set("\n".join(lines))
+
+        for var in values.values():
+            var.trace_add("write", update_preview)
+        update_preview()
+
+        def apply():
+            try:
+                candidate = CreepSettings(
+                    float(values["paper_thickness"].get()), float(values["factor"].get()))
+                self.job.set_creep(candidate)
+            except ValueError as exc:
+                messagebox.showerror("Creep compensation", str(exc), parent=dialog)
+                return
+            self.dirty = True
+            dialog.destroy()
+            self.refresh()
+            self.status.set(f"Creep parameters updated: {candidate}")
+
+        buttons = ttk.Frame(dialog, padding=(12, 8))
+        buttons.grid(row=4, column=0, columnspan=2, sticky="e")
+        ttk.Button(buttons, text="Apply compensation", command=apply).pack(side="right")
+        ttk.Button(buttons, text="Cancel", command=dialog.destroy).pack(side="right", padx=(0, 8))
+        dialog.bind("<Escape>", lambda _: dialog.destroy())
+
     def sign(self):
         self.require_current()
         signer = simpledialog.askstring("Sign proof", "Proofreader name", parent=self.root)
@@ -204,7 +287,10 @@ class Workbench:
         history = tuple(reversed(self.job.history))
         for approval in history:
             layout = approval.signature
-            rows.insert("end", f"Signature {layout.number}  |  {approval.signer}  |  {layout.stock.name}  |  {approval.digest[:12]}")
+            creep = layout.creep
+            creep_text = (f"  |  creep {creep.paper_thickness:g}mm x {creep.factor:g}"
+                          if creep is not None and creep.active and layout.creep_applied() else "")
+            rows.insert("end", f"Signature {layout.number}  |  {approval.signer}  |  {layout.stock.name}  |  {approval.digest[:12]}{creep_text}")
         rows.selection_set(0)
 
         def choose(_=None):
@@ -341,8 +427,10 @@ class Workbench:
         canvas.create_line(fold, y, fold, bottom, fill=INK, dash=(3, 3))
         sheet = signature.sheets[self.sheet.get() - 1]
         side = self.mode.get().lower()
+        delta = sheet.front[0].creep if sheet.front else 0.0
+        creep_note = f"  ·  creep Δ {delta:g} mm toward spine" if delta else ""
         canvas.create_text(x, y - 12, anchor="w", fill=INK,
-                           text=f"Sheet {sheet.number}  ·  {side}  ·  {stock.width} × {stock.height} mm")
+                           text=f"Sheet {sheet.number}  ·  {side}  ·  {stock.width} × {stock.height} mm{creep_note}")
         selected = self.pages.selection()
         for placement in getattr(sheet, side):
             slot, rect = placement.slot, placement.trim

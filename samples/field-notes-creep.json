@@ -1,0 +1,532 @@
+{
+  "format": 1,
+  "name": "Marsh Field Notes",
+  "pages": [
+    {
+      "id": "p01",
+      "revision": "r1",
+      "title": "Marsh Field Notes",
+      "lines": [
+        "Lowland Survey Group",
+        "Early summer route edition"
+      ],
+      "width": 135,
+      "height": 200
+    },
+    {
+      "id": "p02",
+      "revision": "r1",
+      "title": "Route Overview",
+      "lines": [
+        "Begin at the reed gate.",
+        "Return by the raised path."
+      ],
+      "width": 135,
+      "height": 200
+    },
+    {
+      "id": "p03",
+      "revision": "r1",
+      "title": "Tide Window",
+      "lines": [
+        "Take the eastern walk at low tide.",
+        "Use the numbered stakes for orientation."
+      ],
+      "width": 135,
+      "height": 200
+    },
+    {
+      "id": "p04",
+      "revision": "r1",
+      "title": "Reed Gate",
+      "lines": [
+        "The entrance is beside the black post.",
+        "Close the gate behind you."
+      ],
+      "width": 135,
+      "height": 200
+    },
+    {
+      "id": "p05",
+      "revision": "r1",
+      "title": "Footbridge",
+      "lines": [
+        "Look for water marks on the west rail."
+      ],
+      "width": 135,
+      "height": 200
+    },
+    {
+      "id": "p06",
+      "revision": "r1",
+      "title": "Salt Meadow",
+      "lines": [
+        "Stay on the mown line at the turning."
+      ],
+      "width": 135,
+      "height": 200
+    },
+    {
+      "id": "p07",
+      "revision": "r1",
+      "title": "Survey Stakes",
+      "lines": [
+        "Count the white stakes from the bridge."
+      ],
+      "width": 135,
+      "height": 200
+    },
+    {
+      "id": "p08",
+      "revision": "r1",
+      "title": "Water Channels",
+      "lines": [
+        "Pools join at the south end after rain."
+      ],
+      "width": 135,
+      "height": 200
+    },
+    {
+      "id": "p09",
+      "revision": "r1",
+      "title": "Return Walk",
+      "lines": [
+        "The raised path begins past the bench."
+      ],
+      "width": 135,
+      "height": 200
+    },
+    {
+      "id": "p10",
+      "revision": "r1",
+      "title": "Field Record",
+      "lines": [
+        "Note the tide, cloud cover and time."
+      ],
+      "width": 135,
+      "height": 200
+    },
+    {
+      "id": "p11",
+      "revision": "r1",
+      "title": "Station Index",
+      "lines": [
+        "Gate 01  Bridge 04  Bench 07"
+      ],
+      "width": 135,
+      "height": 200
+    }
+  ],
+  "stock": {
+    "name": "Mill 425",
+    "width": 425,
+    "height": 301,
+    "margin": 12,
+    "turn": "long"
+  },
+  "capacity": 8,
+  "creep": {
+    "paper_thickness": 0.12,
+    "factor": 1.0
+  },
+  "history": [
+    {
+      "signer": "Creep Press 1",
+      "digest": "65ce292a5653f06c127e208c6785487c6fa0568814d7d8304e2f545327092fff",
+      "snapshot": {
+        "number": 1,
+        "first": 1,
+        "capacity": 8,
+        "stock": {
+          "name": "Mill 425",
+          "width": 425,
+          "height": 301,
+          "margin": 12,
+          "turn": "long"
+        },
+        "pages": [
+          {
+            "id": "p01",
+            "revision": "r1",
+            "title": "Marsh Field Notes",
+            "lines": [
+              "Lowland Survey Group",
+              "Early summer route edition"
+            ],
+            "width": 135,
+            "height": 200
+          },
+          {
+            "id": "p02",
+            "revision": "r1",
+            "title": "Route Overview",
+            "lines": [
+              "Begin at the reed gate.",
+              "Return by the raised path."
+            ],
+            "width": 135,
+            "height": 200
+          },
+          {
+            "id": "p03",
+            "revision": "r1",
+            "title": "Tide Window",
+            "lines": [
+              "Take the eastern walk at low tide.",
+              "Use the numbered stakes for orientation."
+            ],
+            "width": 135,
+            "height": 200
+          },
+          {
+            "id": "p04",
+            "revision": "r1",
+            "title": "Reed Gate",
+            "lines": [
+              "The entrance is beside the black post.",
+              "Close the gate behind you."
+            ],
+            "width": 135,
+            "height": 200
+          },
+          {
+            "id": "p05",
+            "revision": "r1",
+            "title": "Footbridge",
+            "lines": [
+              "Look for water marks on the west rail."
+            ],
+            "width": 135,
+            "height": 200
+          },
+          {
+            "id": "p06",
+            "revision": "r1",
+            "title": "Salt Meadow",
+            "lines": [
+              "Stay on the mown line at the turning."
+            ],
+            "width": 135,
+            "height": 200
+          },
+          {
+            "id": "p07",
+            "revision": "r1",
+            "title": "Survey Stakes",
+            "lines": [
+              "Count the white stakes from the bridge."
+            ],
+            "width": 135,
+            "height": 200
+          },
+          {
+            "id": "p08",
+            "revision": "r1",
+            "title": "Water Channels",
+            "lines": [
+              "Pools join at the south end after rain."
+            ],
+            "width": 135,
+            "height": 200
+          }
+        ],
+        "sheets": [
+          {
+            "number": 1,
+            "front": [
+              {
+                "panel": "left",
+                "binding": 8,
+                "logical_page": 8,
+                "page_id": "p08",
+                "revision": "r1",
+                "trim": {
+                  "x": 44.75,
+                  "y": 50.5,
+                  "width": 135,
+                  "height": 200
+                },
+                "rotation": 0
+              },
+              {
+                "panel": "right",
+                "binding": 1,
+                "logical_page": 1,
+                "page_id": "p01",
+                "revision": "r1",
+                "trim": {
+                  "x": 245.25,
+                  "y": 50.5,
+                  "width": 135,
+                  "height": 200
+                },
+                "rotation": 0
+              }
+            ],
+            "back": [
+              {
+                "panel": "left",
+                "binding": 2,
+                "logical_page": 2,
+                "page_id": "p02",
+                "revision": "r1",
+                "trim": {
+                  "x": 44.75,
+                  "y": 50.5,
+                  "width": 135,
+                  "height": 200
+                },
+                "rotation": 0
+              },
+              {
+                "panel": "right",
+                "binding": 7,
+                "logical_page": 7,
+                "page_id": "p07",
+                "revision": "r1",
+                "trim": {
+                  "x": 245.25,
+                  "y": 50.5,
+                  "width": 135,
+                  "height": 200
+                },
+                "rotation": 0
+              }
+            ]
+          },
+          {
+            "number": 2,
+            "front": [
+              {
+                "panel": "left",
+                "binding": 6,
+                "logical_page": 6,
+                "page_id": "p06",
+                "revision": "r1",
+                "trim": {
+                  "x": 44.87,
+                  "y": 50.5,
+                  "width": 135,
+                  "height": 200
+                },
+                "rotation": 0,
+                "creep": 0.12
+              },
+              {
+                "panel": "right",
+                "binding": 3,
+                "logical_page": 3,
+                "page_id": "p03",
+                "revision": "r1",
+                "trim": {
+                  "x": 245.13,
+                  "y": 50.5,
+                  "width": 135,
+                  "height": 200
+                },
+                "rotation": 0,
+                "creep": 0.12
+              }
+            ],
+            "back": [
+              {
+                "panel": "left",
+                "binding": 4,
+                "logical_page": 4,
+                "page_id": "p04",
+                "revision": "r1",
+                "trim": {
+                  "x": 44.87,
+                  "y": 50.5,
+                  "width": 135,
+                  "height": 200
+                },
+                "rotation": 0,
+                "creep": 0.12
+              },
+              {
+                "panel": "right",
+                "binding": 5,
+                "logical_page": 5,
+                "page_id": "p05",
+                "revision": "r1",
+                "trim": {
+                  "x": 245.13,
+                  "y": 50.5,
+                  "width": 135,
+                  "height": 200
+                },
+                "rotation": 0,
+                "creep": 0.12
+              }
+            ]
+          }
+        ],
+        "creep": {
+          "paper_thickness": 0.12,
+          "factor": 1.0
+        }
+      }
+    },
+    {
+      "signer": "Creep Press 2",
+      "digest": "f96d50517b922eab13b813b9ffda8b60ca9c1d2ae084f3b5769219bd11e22fc4",
+      "snapshot": {
+        "number": 2,
+        "first": 9,
+        "capacity": 8,
+        "stock": {
+          "name": "Mill 425",
+          "width": 425,
+          "height": 301,
+          "margin": 12,
+          "turn": "long"
+        },
+        "pages": [
+          {
+            "id": "p09",
+            "revision": "r1",
+            "title": "Return Walk",
+            "lines": [
+              "The raised path begins past the bench."
+            ],
+            "width": 135,
+            "height": 200
+          },
+          {
+            "id": "p10",
+            "revision": "r1",
+            "title": "Field Record",
+            "lines": [
+              "Note the tide, cloud cover and time."
+            ],
+            "width": 135,
+            "height": 200
+          },
+          {
+            "id": "p11",
+            "revision": "r1",
+            "title": "Station Index",
+            "lines": [
+              "Gate 01  Bridge 04  Bench 07"
+            ],
+            "width": 135,
+            "height": 200
+          }
+        ],
+        "sheets": [
+          {
+            "number": 1,
+            "front": [
+              {
+                "panel": "left",
+                "binding": 8,
+                "logical_page": null,
+                "page_id": null,
+                "revision": null,
+                "trim": null,
+                "rotation": 0
+              },
+              {
+                "panel": "right",
+                "binding": 1,
+                "logical_page": 9,
+                "page_id": "p09",
+                "revision": "r1",
+                "trim": {
+                  "x": 245.25,
+                  "y": 50.5,
+                  "width": 135,
+                  "height": 200
+                },
+                "rotation": 0
+              }
+            ],
+            "back": [
+              {
+                "panel": "left",
+                "binding": 2,
+                "logical_page": 10,
+                "page_id": "p10",
+                "revision": "r1",
+                "trim": {
+                  "x": 44.75,
+                  "y": 50.5,
+                  "width": 135,
+                  "height": 200
+                },
+                "rotation": 0
+              },
+              {
+                "panel": "right",
+                "binding": 7,
+                "logical_page": null,
+                "page_id": null,
+                "revision": null,
+                "trim": null,
+                "rotation": 0
+              }
+            ]
+          },
+          {
+            "number": 2,
+            "front": [
+              {
+                "panel": "left",
+                "binding": 6,
+                "logical_page": null,
+                "page_id": null,
+                "revision": null,
+                "trim": null,
+                "rotation": 0
+              },
+              {
+                "panel": "right",
+                "binding": 3,
+                "logical_page": 11,
+                "page_id": "p11",
+                "revision": "r1",
+                "trim": {
+                  "x": 245.13,
+                  "y": 50.5,
+                  "width": 135,
+                  "height": 200
+                },
+                "rotation": 0,
+                "creep": 0.12
+              }
+            ],
+            "back": [
+              {
+                "panel": "left",
+                "binding": 4,
+                "logical_page": null,
+                "page_id": null,
+                "revision": null,
+                "trim": null,
+                "rotation": 0
+              },
+              {
+                "panel": "right",
+                "binding": 5,
+                "logical_page": null,
+                "page_id": null,
+                "revision": null,
+                "trim": null,
+                "rotation": 0
+              }
+            ]
+          }
+        ],
+        "creep": {
+          "paper_thickness": 0.12,
+          "factor": 1.0
+        }
+      }
+    }
+  ],
+  "active": [
+    "65ce292a5653f06c127e208c6785487c6fa0568814d7d8304e2f545327092fff",
+    "f96d50517b922eab13b813b9ffda8b60ca9c1d2ae084f3b5769219bd11e22fc4"
+  ]
+}
